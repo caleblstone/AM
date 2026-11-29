@@ -1,6 +1,8 @@
 menu:
-  - label: Menu
+  - label: Home
     url: "#"
+  - label: About
+    url: /about/
 footer:
   - label: Footer
     url: "#"

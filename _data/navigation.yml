@@ -1,18 +1,6 @@
 menu:
   - label: Menu
     url: "#"
-  - label: Menu
-    url: "#"
-  - label: Menu
-    url: "#"
-  - label: Menu
-    url: "#"
-  - label: Menu
-    url: "#"
 footer:
-  - label: Footer
-    url: "#"
-  - label: Footer
-    url: "#"
   - label: Footer
     url: "#"

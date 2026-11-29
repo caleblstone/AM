@@ -2,7 +2,7 @@
 # (see README → "Setting up the CMS").
 backend:
   name: github
-  repo: AM
+  repo: caleblstone/AM
   branch: main
 
 # Lets you edit locally with `npx decap-server` (see README).

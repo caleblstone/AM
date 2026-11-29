@@ -5,8 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
   <title>Content Manager</title>
+  <style>
+    .local-help {
+      max-width: 560px; margin: 12vh auto; padding: 0 24px;
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #222;
+    }
+    .local-help code, .local-help pre { background: #f2f2f2; border-radius: 4px; }
+    .local-help pre { padding: 12px 14px; }
+    .local-help code { padding: 1px 4px; }
+    .local-help button { font: inherit; padding: 8px 14px; cursor: pointer; }
+  </style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    // On your own computer the CMS edits files through Decap's local helper
+    // (decap-server). Without it, Decap falls back to "Login with GitHub",
+    // which can't work locally and hangs on "Logging in…". So when running
+    // locally, check for the helper first and explain if it's missing.
+    (function () {
+      var host = location.hostname;
+      var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
+
+      function loadCMS() {
+        var s = document.createElement('script');
+        s.src = 'https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js';
+        document.body.appendChild(s);
+      }
+
+      if (!isLocal) { loadCMS(); return; }
+
+      fetch('http://localhost:8081/api/v1', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'info' })
+      }).then(function (r) {
+        if (!r.ok) throw new Error();
+        loadCMS();
+      }).catch(function () {
+        document.body.innerHTML =
+          '<div class="local-help">' +
+          '<h1>Start the local CMS helper</h1>' +
+          '<p>To edit on your own computer, the CMS needs a small helper running next to Jekyll. ' +
+          'Open a second terminal in the site folder and run:</p>' +
+          '<pre>npx decap-server</pre>' +
+          '<p>Leave it running, then reload this page. Your edits will be saved straight to the files in the folder.</p>' +
+          '<p><button onclick="location.reload()">Reload</button></p>' +
+          '<p><small>On the live site this step isn’t needed: editors log in with GitHub instead. ' +
+          'See “Setting up the CMS” in README.md.</small></p>' +
+          '</div>';
+      });
+    })();
+  </script>
 </body>
 </html>

@@ -53,12 +53,12 @@ collections:
               - { name: label, label: Label, widget: string }
               - { name: url, label: "Link (e.g. /about/ or https://…)", widget: string }
           - name: footer
-            label: Footer links
-            label_singular: footer link
+            label: Footer items
+            label_singular: footer item
             widget: list
             fields:
-              - { name: label, label: Label, widget: string }
-              - { name: url, label: "Link (e.g. /about/ or https://…)", widget: string }
+              - { name: label, label: Text, widget: string }
+              - { name: url, label: "Link (optional)", widget: string, required: false, hint: "Leave empty for plain text. Otherwise e.g. /about/ or https://…" }
 
   - name: pages
     label: Other pages

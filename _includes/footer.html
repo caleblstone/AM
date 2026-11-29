@@ -1,4 +1,4 @@
 {% assign nav = site.data.navigation %}
 <footer class="site-footer">
-  {% for item in nav.footer %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}
+  {% for item in nav.footer %}{% if item.url and item.url != "" %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% else %}<span>{{ item.label }}</span>{% endif %}{% endfor %}
 </footer>

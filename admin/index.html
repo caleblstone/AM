@@ -18,10 +18,6 @@
 </head>
 <body>
   <script>
-    // On your own computer the CMS edits files through Decap's local helper
-    // (decap-server). Without it, Decap falls back to "Login with GitHub",
-    // which can't work locally and hangs on "Logging in…". So when running
-    // locally, check for the helper first and explain if it's missing.
     (function () {
       var host = location.hostname;
       var isLocal = host === 'localhost' || host === '127.0.0.1' || host === '[::1]';
@@ -50,8 +46,7 @@
           '<pre>npx decap-server</pre>' +
           '<p>Leave it running, then reload this page. Your edits will be saved straight to the files in the folder.</p>' +
           '<p><button onclick="location.reload()">Reload</button></p>' +
-          '<p><small>On the live site this step isn’t needed: editors log in with GitHub instead. ' +
-          'See “Setting up the CMS” in README.md.</small></p>' +
+          '<p><small>On the live site this step is not needed: editors log in with GitHub instead.</small></p>' +
           '</div>';
       });
     })();

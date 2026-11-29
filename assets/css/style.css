@@ -1,7 +1,7 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  --col-w: 730px;   /* white column width */
+  --col-w: 730px;
   --white: #fff;
   --gray: #6b6b6b;
   --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -9,8 +9,7 @@
 }
 @supports (height: 100dvh) { :root { --screen-h: 100dvh; } }
 
-/* The page is always exactly one screen tall and never scrolls. If text is
-   too long for the space, only that text area scrolls. */
+/* no page scroll; long text scrolls in its own box */
 html, body {
   margin: 0;
   height: var(--screen-h);
@@ -29,8 +28,7 @@ body {
 a { color: inherit; }
 button { font-family: inherit; }
 
-/* The station's public page sits behind everything; its background photo
-   shows on either side of the column. */
+/* azuracast page as background */
 .station {
   position: absolute;
   inset: 0;
@@ -62,15 +60,12 @@ button { font-family: inherit; }
 }
 .block-bottom {
   flex: 1 1 0;
-  /* keep room for a few lines of text + footer; the On Air text above
-     gives up space first on short screens */
+  /* room for text + footer */
   min-height: clamp(96px, 17vh, 180px);
   padding-bottom: clamp(10px, 2.5vh, 28px);
 }
 
-/* Window: a transparent hole the size of the player card (inset a few px
-   so its rounded corners and shadow stay hidden), then our own
-   Song History / Playlist bar covering the card's button row. */
+/* cut-out over the player card (4px inset hides the card edges) */
 .window {
   position: relative;
   flex: none;
@@ -78,8 +73,7 @@ button { font-family: inherit; }
   display: grid;
   grid-template-rows: 1fr 54px;
 }
-/* Desktop: iframe spans the full screen width, centred on the window.
-   Its height is set by a script so it always covers the whole screen. */
+/* height set in js */
 .window .station {
   inset: auto;
   left: calc(50% - 50vw);
@@ -118,7 +112,7 @@ button { font-family: inherit; }
 .player-link svg { width: 1.2em; height: 1.2em; }
 .player-link:hover { color: #000; }
 
-/* Header */
+/* header */
 .site-header { text-align: center; flex: none; }
 .logo { display: inline-block; }
 .logo img { height: clamp(36px, 8vh, 84px); width: auto; display: block; }
@@ -147,7 +141,7 @@ button { font-family: inherit; }
   margin: clamp(6px, 1.6vh, 16px) 0 clamp(10px, 3.2vh, 32px);
 }
 
-/* On air */
+/* on air */
 .on-air {
   display: flex;
   flex-direction: column;
@@ -181,14 +175,13 @@ button { font-family: inherit; }
 .body-text p { margin: 0 0 1em; }
 .body-text p:last-child { margin-bottom: 0; }
 
-/* margin-top: auto pushes the footer to the bottom of its block */
 .site-footer { flex: none; margin-top: auto; padding-top: clamp(10px, 2vh, 24px); }
 
-/* Plain pages: no player window, solid column */
+/* pages */
 .column-page .block:first-child { flex: 1 1 0; padding-top: clamp(14px, 5vh, 56px); }
 .column-page .block-bottom { flex: none; min-height: 0; }
 
-/* Song history dialog */
+/* song history */
 .history {
   width: min(480px, 92vw);
   max-height: 80vh;
@@ -212,9 +205,7 @@ button { font-family: inherit; }
 .history-list span, .history-list small { color: #6c757d; }
 .history-empty { color: #6c757d; }
 
-/* Narrow screens: the station card's height varies as its controls wrap,
-   so instead of a cut-out the iframe shows as a band between the white
-   sections, using the station's own buttons. */
+/* mobile: player card height varies, so show it as a band instead */
 @media (max-width: 767px) {
   .block { padding-left: 20px; padding-right: 20px; }
   .tagline { font-size: clamp(17px, 2.8vh, 22px); }

@@ -48,9 +48,7 @@ layout: default
 </dialog>
 
 <script>
-  // Desktop: size the background iframe so the player card (which the
-  // station page centres in its own window) lands in the cut-out, and the
-  // iframe still covers the whole screen.
+  // keep the player card centred on the cut-out
   (function () {
     var win = document.querySelector('.window');
     var frame = win.querySelector('.station');
@@ -93,7 +91,7 @@ layout: default
     }
 
     document.querySelector('[data-history-open]').addEventListener('click', function () {
-      list.innerHTML = '<li class="history-empty">Loading…</li>';
+      list.innerHTML = '<li class="history-empty">Loading...</li>';
       dialog.showModal();
       fetch(api).then(function (r) { return r.json(); }).then(function (data) {
         var items = data.song_history || [];
@@ -101,7 +99,7 @@ layout: default
         if (!items.length) { list.innerHTML = '<li class="history-empty">No songs played yet.</li>'; return; }
         items.forEach(function (item) { list.appendChild(row(item)); });
       }).catch(function () {
-        list.innerHTML = '<li class="history-empty">Couldn’t load song history.</li>';
+        list.innerHTML = '<li class="history-empty">Could not load song history.</li>';
       });
     });
     document.querySelector('[data-history-close]').addEventListener('click', function () { dialog.close(); });

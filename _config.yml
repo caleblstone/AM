@@ -1,0 +1,14 @@
+title: Anytime Minutes
+description: Your local part-time internet radio
+url: ""
+baseurl: ""
+markdown: kramdown
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .bundle
+  - netlify.toml
+  - .ruby-version
+  - .claude

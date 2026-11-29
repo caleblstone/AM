@@ -1,0 +1,4 @@
+{% assign nav = site.data.navigation %}
+<footer class="site-footer">
+  {% for item in nav.footer %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}
+</footer>

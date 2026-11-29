@@ -1,0 +1,223 @@
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --col-w: 730px;   /* white column width */
+  --white: #fff;
+  --gray: #6b6b6b;
+  --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --screen-h: 100vh;
+}
+@supports (height: 100dvh) { :root { --screen-h: 100dvh; } }
+
+/* The page is always exactly one screen tall and never scrolls. If text is
+   too long for the space, only that text area scrolls. */
+html, body {
+  margin: 0;
+  height: var(--screen-h);
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.3;
+  color: #000;
+  background: #6f7a73;
+}
+
+a { color: inherit; }
+button { font-family: inherit; }
+
+/* The station's public page sits behind everything; its background photo
+   shows on either side of the column. */
+.station {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 0;
+}
+
+.column {
+  width: min(var(--col-w), 100%);
+  height: var(--screen-h);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+.block, .strip, .player-links { position: relative; z-index: 1; }
+
+.block {
+  background: var(--white);
+  padding: 0 calc((min(var(--col-w), 100vw) - min(var(--card-w), 100vw)) / 2);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.block-top {
+  flex: 0 1 auto;
+  padding-top: clamp(14px, 5vh, 56px);
+}
+.block-bottom {
+  flex: 1 1 0;
+  /* keep room for a few lines of text + footer; the On Air text above
+     gives up space first on short screens */
+  min-height: clamp(96px, 17vh, 180px);
+  padding-bottom: clamp(10px, 2.5vh, 28px);
+}
+
+/* Window: a transparent hole the size of the player card (inset a few px
+   so its rounded corners and shadow stay hidden), then our own
+   Song History / Playlist bar covering the card's button row. */
+.window {
+  position: relative;
+  flex: none;
+  height: calc(var(--card-h) - 8px);
+  display: grid;
+  grid-template-rows: 1fr 54px;
+}
+/* Desktop: iframe spans the full screen width, centred on the window.
+   Its height is set by a script so it always covers the whole screen. */
+.window .station {
+  inset: auto;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  top: 50%;
+  height: calc(2 * var(--screen-h));
+  transform: translateY(-50%);
+}
+.window-row {
+  display: grid;
+  grid-template-columns: 1fr min(calc(var(--card-w) - 8px), 100%) 1fr;
+}
+.strip { background: var(--white); }
+
+.player-links {
+  background: var(--white);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+}
+.player-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  font-weight: 500;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #6c757d;
+  cursor: pointer;
+}
+.player-link svg { width: 1.2em; height: 1.2em; }
+.player-link:hover { color: #000; }
+
+/* Header */
+.site-header { text-align: center; flex: none; }
+.logo { display: inline-block; }
+.logo img { height: clamp(36px, 8vh, 84px); width: auto; display: block; }
+
+.menu, .site-footer {
+  font-weight: 500;
+  font-size: clamp(15px, 2.4vh, 22px);
+  text-transform: uppercase;
+  color: var(--gray);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0 .4em;
+}
+.menu { margin-top: clamp(6px, 2vh, 20px); }
+.menu a, .site-footer a { text-decoration: none; }
+.menu a:hover, .site-footer a:hover { color: #000; }
+
+.tagline {
+  flex: none;
+  font-weight: 600;
+  font-size: clamp(18px, 3.3vh, 30px);
+  text-transform: uppercase;
+  text-align: center;
+  margin: clamp(6px, 1.6vh, 16px) 0 clamp(10px, 3.2vh, 32px);
+}
+
+/* On air */
+.on-air {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 0;
+  padding-bottom: clamp(8px, 1.6vh, 16px);
+}
+.badge {
+  flex: none;
+  background: #e8161b;
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(16px, 2.3vh, 21px);
+  text-transform: uppercase;
+  padding: 1px 8px;
+}
+.on-air-text {
+  max-width: 340px;
+  margin-top: clamp(6px, 1.4vh, 14px);
+  min-height: 0;
+  overflow-y: auto;
+}
+.on-air-text p { margin: 0; }
+
+.body-text {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-top: clamp(10px, 3vh, 32px);
+}
+.body-text p { margin: 0 0 1em; }
+.body-text p:last-child { margin-bottom: 0; }
+
+.site-footer { flex: none; margin-top: clamp(10px, 2vh, 24px); }
+
+/* Plain pages: no player window, solid column */
+.column-page .block:first-child { flex: 1 1 0; padding-top: clamp(14px, 5vh, 56px); }
+.column-page .block-bottom { flex: none; }
+
+/* Song history dialog */
+.history {
+  width: min(480px, 92vw);
+  max-height: 80vh;
+  border: 0;
+  border-radius: 6px;
+  padding: 0;
+  font-family: var(--font);
+  box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+.history::backdrop { background: rgba(0,0,0,.5); }
+.history-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 20px; border-bottom: 1px solid #eee;
+}
+.history-head h2 { margin: 0; font-size: 18px; font-weight: 600; text-transform: uppercase; }
+.history-close { border: 0; background: none; font-size: 28px; line-height: 1; cursor: pointer; color: #6c757d; }
+.history-list { list-style: none; margin: 0; padding: 8px 20px 16px; }
+.history-list li { display: flex; gap: 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid #f2f2f2; }
+.history-list img { width: 48px; height: 48px; object-fit: cover; border-radius: 3px; }
+.history-list div { display: flex; flex-direction: column; }
+.history-list span, .history-list small { color: #6c757d; }
+.history-empty { color: #6c757d; }
+
+/* Narrow screens: the station card's height varies as its controls wrap,
+   so instead of a cut-out the iframe shows as a band between the white
+   sections, using the station's own buttons. */
+@media (max-width: 767px) {
+  .block { padding-left: 20px; padding-right: 20px; }
+  .tagline { font-size: clamp(17px, 2.8vh, 22px); }
+  .window { height: clamp(280px, 38vh, 320px); display: block; }
+  .window-row, .player-links { display: none; }
+  .block-bottom { min-height: clamp(84px, 13vh, 160px); }
+  .window .station { inset: 0; left: 0; top: 0; width: 100%; height: 100%; transform: none; }
+}

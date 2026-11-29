@@ -1,0 +1,110 @@
+---
+layout: default
+---
+{% assign s = site.data.settings %}
+<div class="column">
+  <div class="block block-top">
+    {% include header.html %}
+    {% if page.tagline %}<h1 class="tagline">{{ page.tagline }}</h1>{% endif %}
+    <section class="on-air">
+      {% if page.on_air_label %}<span class="badge">{{ page.on_air_label }}</span>{% endif %}
+      {% if page.on_air_text %}<div class="on-air-text">{{ page.on_air_text | markdownify }}</div>{% endif %}
+    </section>
+  </div>
+
+  <div class="window">
+    {% include station.html %}
+    <div class="window-row">
+      <div class="strip"></div>
+      <div class="hole" aria-hidden="true"></div>
+      <div class="strip"></div>
+    </div>
+    <div class="player-links">
+      <button type="button" class="player-link" data-history-open>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89l.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7s-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.950 8.950 0 0 0 13 21a9 9 0 0 0 0-18m-1 5v5l4.28 2.54l.72-1.21l-3.5-2.08V8z"/></svg>
+        <span>Song History</span>
+      </button>
+      <a class="player-link" href="{{ s.station_url }}/public/{{ s.station_shortcode }}/playlist.pls">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.35 10.04A7.490 7.490 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5c0-2.64-2.05-4.78-4.65-4.96M17 13l-5 5l-5-5h3V9h4v4z"/></svg>
+        <span>Playlist</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="block block-bottom">
+    <section class="body-text">
+      {{ content }}
+    </section>
+    {% include footer.html %}
+  </div>
+</div>
+
+<dialog class="history" data-history>
+  <div class="history-head">
+    <h2>Song History</h2>
+    <button type="button" class="history-close" data-history-close aria-label="Close">&times;</button>
+  </div>
+  <ol class="history-list" data-history-list></ol>
+</dialog>
+
+<script>
+  // Desktop: size the background iframe so the player card (which the
+  // station page centres in its own window) lands in the cut-out, and the
+  // iframe still covers the whole screen.
+  (function () {
+    var win = document.querySelector('.window');
+    var frame = win.querySelector('.station');
+    var desktop = window.matchMedia('(min-width: 768px)');
+    function fit() {
+      if (!desktop.matches) { frame.style.height = ''; return; }
+      var r = win.getBoundingClientRect();
+      var centre = r.top + r.height / 2;
+      var h = 2 * Math.max(centre, window.innerHeight - centre);
+      frame.style.height = Math.ceil(h) + 'px';
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+
+  (function () {
+    var api = {{ s.station_url | append: '/api/nowplaying/' | append: s.station_shortcode | jsonify }};
+    var dialog = document.querySelector('[data-history]');
+    var list = document.querySelector('[data-history-list]');
+
+    function row(item) {
+      var song = item.song || {};
+      var li = document.createElement('li');
+      if (song.art) {
+        var img = document.createElement('img');
+        img.src = song.art; img.alt = ''; img.loading = 'lazy';
+        li.appendChild(img);
+      }
+      var text = document.createElement('div');
+      var title = document.createElement('strong');
+      title.textContent = song.title || song.text || 'Unknown';
+      var artist = document.createElement('span');
+      artist.textContent = song.artist || '';
+      var when = document.createElement('small');
+      if (item.played_at) when.textContent = new Date(item.played_at * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      text.append(title, artist, when);
+      li.appendChild(text);
+      return li;
+    }
+
+    document.querySelector('[data-history-open]').addEventListener('click', function () {
+      list.innerHTML = '<li class="history-empty">Loading…</li>';
+      dialog.showModal();
+      fetch(api).then(function (r) { return r.json(); }).then(function (data) {
+        var items = data.song_history || [];
+        list.innerHTML = '';
+        if (!items.length) { list.innerHTML = '<li class="history-empty">No songs played yet.</li>'; return; }
+        items.forEach(function (item) { list.appendChild(row(item)); });
+      }).catch(function () {
+        list.innerHTML = '<li class="history-empty">Couldn’t load song history.</li>';
+      });
+    });
+    document.querySelector('[data-history-close]').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  })();
+</script>

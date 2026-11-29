@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+  {% include head.html %}
+</head>
+{% assign s = site.data.settings %}
+<body class="layout-{{ page.layout }}">
+  {% unless page.layout == 'home' %}{% include station.html %}{% endunless %}
+  {{ content }}
+</body>
+</html>

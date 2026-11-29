@@ -1,0 +1,11 @@
+{% assign s = site.data.settings %}{% assign nav = site.data.navigation %}
+<header class="site-header">
+  <a class="logo" href="{{ '/' | relative_url }}">
+    <img src="{{ s.logo | relative_url }}" alt="{{ s.site_title }}">
+  </a>
+  {% if nav.menu %}
+  <nav class="menu">
+    {% for item in nav.menu %}<a href="{{ item.url | relative_url }}">{{ item.label }}</a>{% endfor %}
+  </nav>
+  {% endif %}
+</header>

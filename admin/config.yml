@@ -1,0 +1,72 @@
+# Replace OWNER/REPO with your GitHub repository, e.g. michaelbellsmith/anytime-minutes
+# (see README → "Setting up the CMS").
+backend:
+  name: github
+  repo: OWNER/REPO
+  branch: main
+
+# Lets you edit locally with `npx decap-server` (see README).
+local_backend: true
+
+media_folder: assets/images/uploads
+public_folder: /assets/images/uploads
+
+collections:
+  - name: home
+    label: Home page
+    files:
+      - name: index
+        label: Home page
+        file: index.md
+        fields:
+          - { name: layout, widget: hidden, default: home }
+          - { name: title, label: Title, widget: hidden, default: Home }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: on_air_label, label: "On Air badge text", widget: string, default: "On Air:" }
+          - { name: on_air_text, label: "Text under the badge", widget: markdown, buttons: [bold, italic, link], editor_components: [] }
+          - { name: body, label: "Text under the player", widget: markdown }
+
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: settings
+        label: Site settings
+        file: _data/settings.yml
+        fields:
+          - { name: site_title, label: Site title, widget: string }
+          - { name: logo, label: Logo, widget: image }
+          - { name: station_url, label: "Station server", widget: string, hint: "e.g. https://a9.asurahosting.com" }
+          - { name: station_shortcode, label: "Station short name", widget: string, hint: "The part after /public/ in the player link, e.g. wmfa" }
+          - { name: card_width, label: "Player card width (px)", widget: number, value_type: int, default: 500, hint: "Only change if the player stops lining up with the cut-out" }
+          - { name: card_height, label: "Player card height (px)", widget: number, value_type: int, default: 210, hint: "Only change if the player stops lining up with the cut-out" }
+      - name: navigation
+        label: Menu & footer
+        file: _data/navigation.yml
+        fields:
+          - name: menu
+            label: Menu links
+            label_singular: menu link
+            widget: list
+            hint: "Drag to reorder. Use /about/ for a page on this site, or a full https:// address for another site."
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: "Link (e.g. /about/ or https://…)", widget: string }
+          - name: footer
+            label: Footer links
+            label_singular: footer link
+            widget: list
+            fields:
+              - { name: label, label: Label, widget: string }
+              - { name: url, label: "Link (e.g. /about/ or https://…)", widget: string }
+
+  - name: pages
+    label: Other pages
+    folder: pages
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: layout, widget: hidden, default: page }
+      - { name: title, label: Title, widget: string }
+      - { name: permalink, label: "URL (e.g. /about/)", widget: string }
+      - { name: body, label: Body, widget: markdown }

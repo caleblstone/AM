@@ -1,0 +1,12 @@
+{% assign s = site.data.settings %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% if page.layout != 'home' %}{{ page.title }} · {% endif %}{{ s.site_title }}</title>
+<meta name="description" content="{{ page.tagline | default: site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+<style>
+  :root {
+    --card-w: {{ s.card_width | default: 500 }}px;
+    --card-h: {{ s.card_height | default: 210 }}px;
+  }
+</style>

@@ -205,12 +205,20 @@ button { font-family: inherit; }
 .history-list span, .history-list small { color: #6c757d; }
 .history-empty { color: #6c757d; }
 
-/* mobile: player card height varies, so show it as a band instead */
-@media (max-width: 767px) {
-  .block { padding-left: 20px; padding-right: 20px; }
-  .tagline { font-size: clamp(17px, 2.8vh, 22px); }
+/* phones (portrait or landscape): player card height varies, so show it
+   as a band, and let the page scroll instead of the text boxes */
+@media (max-width: 767px), (max-height: 499px) {
+  html, body { height: auto; overflow: visible; }
+  .column { width: 100%; height: auto; min-height: var(--screen-h); }
+  .block { padding-left: max(20px, calc((100vw - var(--card-w)) / 2)); padding-right: max(20px, calc((100vw - var(--card-w)) / 2)); }
+  .block-top { flex: none; }
+  .block-bottom { flex: 1 0 auto; min-height: 0; }
+  .on-air-text, .body-text { flex: none; min-height: auto; overflow: visible; }
+  .column-page .block:first-child { flex: 1 0 auto; }
   .window { height: clamp(280px, 38vh, 320px); display: block; }
   .window-row, .player-links { display: none; }
-  .block-bottom { min-height: clamp(84px, 13vh, 160px); }
   .window .station { inset: 0; left: 0; top: 0; width: 100%; height: 100%; transform: none; }
+}
+@media (max-width: 767px) {
+  .tagline { font-size: clamp(17px, 2.8vh, 22px); }
 }

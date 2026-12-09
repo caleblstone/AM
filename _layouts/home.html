@@ -52,7 +52,7 @@ layout: default
   (function () {
     var win = document.querySelector('.window');
     var frame = win.querySelector('.station');
-    var desktop = window.matchMedia('(min-width: 768px)');
+    var desktop = window.matchMedia('(min-width: 768px) and (min-height: 500px)');
     function fit() {
       if (!desktop.matches) { frame.style.height = ''; return; }
       var r = win.getBoundingClientRect();

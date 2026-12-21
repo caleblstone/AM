@@ -37,5 +37,6 @@ jobs:
           rsync -rlvz --delete
           --exclude ".well-known"
           --exclude ".htaccess"
+          --exclude ".dh-diag"
           _site/
           "${{ secrets.DREAMHOST_USER }}@${{ secrets.DREAMHOST_HOST }}:${{ secrets.DREAMHOST_PATH }}/"

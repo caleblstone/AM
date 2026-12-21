@@ -30,11 +30,11 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.DREAMHOST_SSH_KEY }}" > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
-          ssh-keyscan -H "${{ secrets.DREAMHOST_HOST }}" >> ~/.ssh/known_hosts
+          echo "${{ secrets.DREAMHOST_KNOWN_HOSTS }}" >> ~/.ssh/known_hosts
 
       - name: Upload
         run: >
-          rsync -rlvz --delete
+          rsync -rlvz --delete -e "ssh -o ConnectTimeout=30"
           --exclude ".well-known"
           --exclude ".htaccess"
           --exclude ".dh-diag"

@@ -9,4 +9,5 @@ exclude:
   - vendor
   - .bundle
   - netlify.toml
+  - .github
   - .ruby-version
